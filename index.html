@@ -8,8 +8,11 @@ const key='bestlife-advent-2026-v1', $=id=>document.getElementById(id), blank=()
 const publicCalendarUrl = 'https://sites.google.com/view/coach-tim-winkelhorst/adventskalender';
 function calendarUrl(){if(publicCalendarUrl)return publicCalendarUrl;try{const u=new URL(document.referrer);if(u.hostname==='sites.google.com'&&u.pathname.startsWith('/view/coach-tim-winkelhorst/')&&/advent/i.test(u.pathname))return u.origin+u.pathname;}catch(e){}return '';}
 function resultText(){
- const count=Number($('count').textContent), mins=Number($('mins').textContent), reps=$('reps').textContent;
- return `🎄 BEST LIFE Fitness-Adventskalender\n✅ ${count} ${count===1?'Trainingstag':'Trainingstage'} geschafft\n💪 ${reps} ${reps==='1'?'Wiederholung':'Wiederholungen'}\n⏱️ ${mins} ${mins===1?'Minute':'Minuten'} Bewegung\n💚 Mach doch auch mit – kostenlos!\nJederzeit einsteigen, nichts nachholen!\n${calendarUrl()}`;
+ const count=data.filter(d=>d.done).length;
+ const i=lastCompleted, d=data[i];
+ const reps=d?num(d.r,9999)*24+num(d.w,23):0, mins=i+1;
+ const label=i===elapsed()-1?'Heute':`${i+1}. Dezember`;
+ return `🎄 BEST LIFE Fitness-Adventskalender\n✅ ${count} von 24 Trainingstagen geschafft\n💪 ${label}: ${reps.toLocaleString('de-DE')} ${reps===1?'Wiederholung':'Wiederholungen'}\n⏱️ ${label}: ${mins} ${mins===1?'Minute':'Minuten'} Bewegung\n💚 Mach doch auch mit – kostenlos!\nJederzeit einsteigen, nichts nachholen!\n${calendarUrl()}`;
 }
 async function copyResult(){
  const t=resultText(), field=$('shareText'), status=$('shareStatus');
